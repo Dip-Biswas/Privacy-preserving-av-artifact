@@ -1,0 +1,54 @@
+# Runs experiments E1 (smoke test) and E2 (paper claims)
+# in the three ways the artifact appendix describes: in the Docker image,
+# natively on Linux (bash) and natively on Windows (PowerShell).
+name: artifact
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the evaluation image
+        run: docker build --platform linux/amd64 -t av-artifact .
+      - name: E1 smoke test
+        run: |
+          mkdir -p outputs
+          docker run --platform linux/amd64 --rm --shm-size=2g \
+            -v "$PWD/outputs:/artifact/outputs" av-artifact bash scripts/smoke_test.sh
+      - name: E2 paper claims
+        run: |
+          docker run --platform linux/amd64 --rm \
+            -v "$PWD/outputs:/artifact/outputs" av-artifact bash scripts/reproduce_paper.sh
+
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Xvfb for the headed-Chrome crawl
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+      - name: E1 smoke test
+        run: bash scripts/smoke_test.sh
+      - name: E2 paper claims
+        run: bash scripts/reproduce_paper.sh
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: E1 smoke test
+        run: .\scripts\smoke_test.ps1
+      - name: E2 paper claims
+        run: .\scripts\reproduce_paper.ps1

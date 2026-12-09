@@ -1,0 +1,14 @@
+# Check out every text file with LF line endings on all platforms, so the
+# shell scripts run under bash and data/SHA256SUMS matches byte for byte.
+* text=auto eol=lf
+
+# Released data: never convert (checksummed and compared byte for byte).
+data/** -text
+
+*.gz binary
+*.tar binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.ods binary
