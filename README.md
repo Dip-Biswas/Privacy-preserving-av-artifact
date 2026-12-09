@@ -68,7 +68,7 @@ docs/                 Data, crawl, detector, evaluation and privacy documentatio
 | --- | --- | --- | --- | --- |
 | `gb` | United Kingdom | Online Safety Act 2023 | `europe-west2-a` | `gb` |
 | `au` | Australia | Online Safety Act / industry codes | `australia-southeast1-a` | `au` |
-| `tx` | Texas (US) | HB 1181 | `us-south1-a` | global |
+| `tx` | Texas (US) | HB 1181 | `us-south1-a` | `tx` |
 | `fr` | France | SREN / Arcom | `europe-west9-a` | `fr` |
 | `id` | Indonesia | PP TUNAS | `asia-southeast2-a` | `id` |
 | `ca` | Canada | No federal mandate (control) | `northamerica-northeast1-a` | `ca` |
