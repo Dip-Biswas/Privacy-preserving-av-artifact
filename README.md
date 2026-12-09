@@ -12,7 +12,6 @@ Reviewers: start with [`ARTIFACT-APPENDIX.md`](ARTIFACT-APPENDIX.md).
 
 | | |
 | --- | --- |
-| Artifact appendix (claims, experiments) | [`ARTIFACT-APPENDIX.md`](ARTIFACT-APPENDIX.md) |
 | Released data | [`docs/DATA.md`](docs/DATA.md) |
 | Crawl setup | [`docs/CRAWL.md`](docs/CRAWL.md) |
 | Provider detectors | [`docs/DETECTORS.md`](docs/DETECTORS.md) |
