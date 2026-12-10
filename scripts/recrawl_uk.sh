@@ -44,7 +44,7 @@ uv run --frozen python main.py "$CHECK/targets.csv" -n 1 -w 0 --seed-file "$OUT/
 if [ ! -s "$CHECK/pages/example.com.html" ]; then
   echo "ERROR: Chrome could not load https://example.com, so every site of the crawl would fail." >&2
   echo "Check this machine's Internet access. On a VPN with Docker on Linux, add --network host to avrun" >&2
-  echo "(see E4 in ARTIFACT-APPENDIX.md). Last lines of outputs/recrawl-check.log:" >&2
+  echo "(see E4 in the artifact appendix). Last lines of outputs/recrawl-check.log:" >&2
   tail -n 20 "$OUT/recrawl-check.log" >&2
   exit 1
 fi

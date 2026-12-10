@@ -238,7 +238,7 @@ Treat every prevalence number as a **lower bound**.
 
 ## 7. Docker
 
-The evaluation image in the repository root ([`Dockerfile`](../Dockerfile)) holds the crawler, the detectors and all their dependencies, and is what [`ARTIFACT-APPENDIX.md`](../ARTIFACT-APPENDIX.md) uses for every experiment. The crawler-only image below is smaller and runs `main.py` directly.
+The evaluation image in the repository root ([`Dockerfile`](../Dockerfile)) holds the crawler, the detectors and all their dependencies, and is what the artifact appendix uses for every experiment. The crawler-only image below is smaller and runs `main.py` directly.
 
 [`crawl/crawler/Dockerfile`](../crawl/crawler/Dockerfile) builds Ubuntu 24.04 + Google Chrome + Xvfb + uv, so the crawler runs the same way as on the VMs from any host with Docker. Google Chrome for Linux is published for x86-64 only; on ARM64 hosts `--platform linux/amd64` runs the image under emulation, which is slower.
 

@@ -1,6 +1,6 @@
 # Evaluation image: Ubuntu 24.04 (as on the crawl VMs) + Google Chrome + Xvfb
 # + uv + Python 3.13, with the locked analysis and crawler environments
-# installed. Experiments E1-E4 of ARTIFACT-APPENDIX.md run inside it with no
+# installed. Experiments E1-E4 of the artifact appendix run inside it with no
 # other dependency on the host than Docker.
 #
 # Build (from the repository root; a few minutes, needs Internet access):

@@ -8,7 +8,7 @@ It contains:
 2. **Adversarial evaluation.** The threat model and the protocol for the ten attack vectors (apparatus, input paths, trials, controls, scoring). No attack code.
 3. **Network-traffic inspection.** The measurement checklist. No captures.
 
-Reviewers: start with [`ARTIFACT-APPENDIX.md`](ARTIFACT-APPENDIX.md).
+Reviewers: start with the artifact appendix submitted with the paper (claims, experiments and expected results).
 
 | | |
 | --- | --- |
@@ -43,14 +43,13 @@ In PowerShell the same commands work with `${PWD}` in place of `$PWD`.
 | Detectors on the flagged-page archives | `bash scripts/verify_detectors.sh archives` | `.\scripts\verify_detectors.ps1 archives` |
 | Re-crawl of the UK named-provider sites | `bash scripts/recrawl_uk.sh` | `.\scripts\recrawl_uk.ps1` |
 
-On Windows, run `Set-ExecutionPolicy -Scope Process Bypass` once in the PowerShell window first. `reproduce_paper` prints `82/82 claims match`; tables, figures and `claims.md` are written to `outputs/`. [`ARTIFACT-APPENDIX.md`](ARTIFACT-APPENDIX.md) gives the expected output of each script.
+On Windows, run `Set-ExecutionPolicy -Scope Process Bypass` once in the PowerShell window first. `reproduce_paper` prints `82/82 claims match`; tables, figures and `claims.md` are written to `outputs/`. The artifact appendix gives the expected output of each script.
 
 A full 100K-site crawl of one region takes 10–19 hours with 20 workers on a 16-vCPU cloud VM in that country ([`docs/CRAWL.md`](docs/CRAWL.md) §1, §4).
 
 ## Repository layout
 
 ```
-ARTIFACT-APPENDIX.md  Claims, experiments and expected results for artifact evaluation
 Dockerfile            Evaluation image (Chrome, Xvfb, uv, both locked Python environments)
 data/                 Released data (CrUX lists, per-site results)
 analysis/             Detectors, CSV combiner, reproduction scripts (uv project)

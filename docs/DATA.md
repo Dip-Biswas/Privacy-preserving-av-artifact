@@ -54,7 +54,7 @@ Every prevalence percentage in Tables 2 and 3 and Section 6.2 uses the corpus as
 
 ## Flagged-page HTML (separate download)
 
-The HTML of every page that any detector flagged is archived as `flagged-pages-{code}.tar.gz`, alongside the repository snapshot in the long-term archive listed in the [artifact appendix](../ARTIFACT-APPENDIX.md). Each archive holds `{code}/{host}.html` for the rows of `data/prevalence/{code}_prevalence.csv.gz` with at least one detector set. `prevalence.verify_detectors` re-runs the detectors on these pages and compares the result with the released CSV row by row. [`tools/package_flagged_pages.py`](../tools/package_flagged_pages.py) builds the archives from a crawl's `pages/` directory.
+The HTML of every page that any detector flagged is archived as `flagged-pages-{code}.tar.gz`, alongside the repository snapshot in the artifact's Zenodo record (see the artifact appendix). Each archive holds `{code}/{host}.html` for the rows of `data/prevalence/{code}_prevalence.csv.gz` with at least one detector set. `prevalence.verify_detectors` re-runs the detectors on these pages and compares the result with the released CSV row by row. [`tools/package_flagged_pages.py`](../tools/package_flagged_pages.py) builds the archives from a crawl's `pages/` directory.
 
 The full crawl HTML (tens of GB per region) is not released.
 
