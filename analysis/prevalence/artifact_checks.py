@@ -21,7 +21,7 @@ from urllib.parse import urlsplit
 
 import pandas as pd
 
-REGIONS = ["gb", "tx", "fr", "au", "ca", "id"]
+REGIONS = ["gb", "tx", "fr", "au", "ca", "id", "br", "sg", "ie"]
 
 
 def _sha256(path: Path) -> str:

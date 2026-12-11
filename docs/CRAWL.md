@@ -6,7 +6,7 @@ The crawler is adapted from the open *Papers, Please* artifact. We ran it on geo
 
 ## 0. What you will produce
 
-For each country code (`gb`, `au`, `tx`, `fr`, `id`, `ca`):
+For each country code (`gb`, `au`, `tx`, `fr`, `id`, `ca`, `br`, `sg`, `ie`):
 
 | Output | Typical size | Meaning |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ A named AVP hit is `1` in any vendor-specific detector column, excluding the fou
 
 | Setting | Value |
 | --- | --- |
-| VM | GCP `e2-standard-16` (16 vCPU, 64 GB RAM) |
+| VM | GCP `e2-standard-16` (16 vCPU, 64 GB RAM); Brazil and Singapore: `e2-highmem-8` (8 vCPU, 64 GB RAM) |
 | Disk | 250 GB balanced persistent disk |
 | OS | Ubuntu 24.04 LTS |
 | Crawl workers | 20 |
@@ -28,7 +28,7 @@ A named AVP hit is `1` in any vendor-specific detector column, excluding the fou
 | Page load timeout | 25 s + 2 s settle (`crawl/crawler/crawl.py`) |
 | Browser | Google Chrome (stable channel at crawl time), incognito, xvfb 800×600 |
 | Interaction | **None** — homepage GET only |
-| Crawl dates | 9–25 July 2026 |
+| Crawl dates | 9–25 July 2026; Brazil 8–9 November 2026, Singapore 10–11 November 2026, Ireland 14–16 November 2026 |
 
 Measured wall time per region (from the timestamps of the control pages each worker fetches at its start and end; see `data/prevalence/`):
 
@@ -40,6 +40,9 @@ Measured wall time per region (from the timestamps of the control pages each wor
 | `fr` | 20 | 10 h |
 | `id` | 20 | 11 h |
 | `tx` | 15 | 37–39 h |
+| `br` | 20 | 20 h |
+| `sg` | 20 | 32 h |
+| `ie` | 15 | 42 h |
 
 `launch.sh` writes the Chrome, Python and Selenium versions and the shuffle seed of a run to `logs/versions.txt`. Budget a GCS bucket for durability; the monitor script rsyncs HTML every ~15 minutes and can auto-stop the VM when workers exit.
 
@@ -55,7 +58,7 @@ https://docs.google.com,1000
 
 CrUX rank bands are coarse (1K / 10K / 50K / 100K). Many sites share rank `1000`.
 
-**The lists used in the paper are in the repository:** [`data/crux/`](../data/crux/) holds one list per region, `{gb,au,fr,ca,id,tx}-top100k.csv.gz`, 100,000 origins each. The `gb`, `au`, `fr`, `ca` and `id` lists are the first 100,000 rows of the per-country CrUX snapshot `202605` as published by the [crux-top-lists](https://github.com/zakird/crux-top-lists) project. [`crawl/lists/build_lists.sh`](../crawl/lists/build_lists.sh) rebuilds them from that source and checks them against [`data/SHA256SUMS`](../data/SHA256SUMS). The `tx` list, crawled from the Texas VM, is the global (all-country) CrUX top-100K list, not a US list; it is shipped as crawled.
+**The lists used in the paper are in the repository:** [`data/crux/`](../data/crux/) holds one list per region, `{gb,au,fr,ca,id,br,sg,ie,tx}-top100k.csv.gz`, 100,000 origins each. The `gb`, `au`, `fr`, `ca`, `id`, `br` and `sg` lists are the first 100,000 rows of the per-country CrUX snapshot `202605` as published by the [crux-top-lists](https://github.com/zakird/crux-top-lists) project; the `ie` list is the first 100,000 rows of the Ireland snapshot `202610`. [`crawl/lists/build_lists.sh`](../crawl/lists/build_lists.sh) rebuilds them from that source and checks them against [`data/SHA256SUMS`](../data/SHA256SUMS). The `tx` list, crawled from the Texas VM, is the global (all-country) CrUX top-100K list, not a US list; it is shipped as crawled.
 
 ```bash
 gunzip -c data/crux/gb-top100k.csv.gz > crawl/lists/gb-top100k.csv

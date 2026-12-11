@@ -4,7 +4,7 @@ Artifact for **"Secure, Accurate, and Privacy-Preserving? An Analysis of Real-wo
 
 It contains:
 
-1. **Prevalence crawl.** The crawler, the provider detectors, the six CrUX top-100K target lists, the per-site results of the July 2026 crawl of the UK, Texas, France, Australia, Canada and Indonesia, and scripts that recompute every prevalence number in the paper.
+1. **Prevalence crawl.** The crawler, the provider detectors, the nine CrUX top-100K target lists, the per-site results of the July 2026 crawl of the UK, Texas, France, Australia, Canada and Indonesia and of the November 2026 crawl of Brazil, Singapore and Ireland, and scripts that recompute every prevalence number in the paper.
 2. **Adversarial evaluation.** The threat model and the protocol for the ten attack vectors (apparatus, input paths, trials, controls, scoring). No attack code.
 3. **Network-traffic inspection.** The measurement checklist. No captures.
 
@@ -43,7 +43,7 @@ In PowerShell the same commands work with `${PWD}` in place of `$PWD`.
 | Detectors on the flagged-page archives | `bash scripts/verify_detectors.sh archives` | `.\scripts\verify_detectors.ps1 archives` |
 | Re-crawl of the UK named-provider sites | `bash scripts/recrawl_uk.sh` | `.\scripts\recrawl_uk.ps1` |
 
-On Windows, run `Set-ExecutionPolicy -Scope Process Bypass` once in the PowerShell window first. `reproduce_paper` prints `82/82 claims match`; tables, figures and `claims.md` are written to `outputs/`. The artifact appendix gives the expected output of each script.
+On Windows, run `Set-ExecutionPolicy -Scope Process Bypass` once in the PowerShell window first. `reproduce_paper` prints `114/114 claims match`; tables, figures and `claims.md` are written to `outputs/`. The artifact appendix gives the expected output of each script.
 
 A full 100K-site crawl of one region takes 10–19 hours with 20 workers on a 16-vCPU cloud VM in that country ([`docs/CRAWL.md`](docs/CRAWL.md) §1, §4).
 
@@ -70,6 +70,9 @@ docs/                 Data, crawl, detector, evaluation and privacy documentatio
 | `tx` | Texas (US) | HB 1181 | `us-south1-a` | `tx` |
 | `fr` | France | SREN / Arcom | `europe-west9-a` | `fr` |
 | `id` | Indonesia | PP TUNAS | `asia-southeast2-a` | `id` |
+| `br` | Brazil | ECA Digital (Law 15.211/2025) | `southamerica-east1-a` | `br` |
+| `sg` | Singapore | No adult-site mandate | `asia-southeast1-a` | `sg` |
+| `ie` | Ireland | Online Safety Code (Coimisiún na Meán) | not recorded | `ie` (snapshot `202610`) |
 | `ca` | Canada | No federal mandate (control) | `northamerica-northeast1-a` | `ca` |
 
 ## Responsible use

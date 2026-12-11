@@ -1,6 +1,6 @@
 # Page crawler
 
-Selenium + xvfb homepage fetcher used in the six-jurisdiction prevalence crawl.
+Selenium + xvfb homepage fetcher used in the nine-jurisdiction prevalence crawl.
 
 **Full setup (local + GCP, CrUX lists, analysis):** see [`docs/CRAWL.md`](../../docs/CRAWL.md).
 
