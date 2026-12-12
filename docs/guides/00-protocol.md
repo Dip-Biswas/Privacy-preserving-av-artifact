@@ -14,9 +14,9 @@ Adversaries are grouped by the **minimum capability** a vector requires:
 | --- | --- |
 | Trivial | A single physical artifact; no software toolchain |
 | Technical | Install and configure consumer or open-source desktop software on a stock device; device trust boundary intact |
-| Motivated | Subvert device trust (unlocked bootloader, rooted phone, custom kernel camera device) |
+| Device-level | Subvert device trust (unlocked bootloader, rooted phone, custom kernel camera device) |
 
-Two vectors are dual-class: for the reusable passkey (vector 9), **acquisition** is motivated and **reuse** of a shared credential is trivial; for client-side tampering (vector 10), **building** the extension is technical and **installing** it is trivial.
+Two vectors are dual-class: for the reusable passkey (vector 9), **acquisition** is device-level and **reuse** of a shared credential is trivial; for client-side tampering (vector 10), **building** the extension is technical and **installing** it is trivial.
 
 ## Apparatus
 

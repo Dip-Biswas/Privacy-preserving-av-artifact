@@ -12,13 +12,13 @@ The bypass trials were run by hand and are reported in the paper (Tables 1, 4 an
 | --- | --- | --- |
 | **Trivial** | A single physical artifact; no software setup | Printed photograph; screen-displayed photograph |
 | **Technical** | Install and configure consumer or open-source desktop software on a stock device (small edits such as the 3D model's rendering page, no programming); the device trust boundary stays intact | Pre-recorded video; aging filter; 3D head model; real-time deepfake |
-| **Motivated** | Subvert the device trust boundary (unlocked bootloader, rooted phone, custom kernel camera device) | Rooted Android virtual camera; custom V4L2 virtual camera |
+| **Device-level** | Subvert the device trust boundary (unlocked bootloader, rooted phone, custom kernel camera device) | Rooted Android virtual camera; custom V4L2 virtual camera |
 
 Vector 8 is the software-camera path with a differently named camera device, so paper Table 4 reports its trials (against the one provider that detected common virtual cameras) in the *Technical — Virtual Camera* columns.
 
 Two vectors span classes, because the person who builds the bypass need not be the person who uses it:
 
-- **Reusable credential (vector 9):** acquisition is motivated; reuse of a shared credential is trivial for the recipient.
+- **Reusable credential (vector 9):** acquisition is device-level; reuse of a shared credential is trivial for the recipient.
 - **Client-side tampering (vector 10):** building the browser extension is technical; installing a finished extension is trivial.
 
 ## The ten vectors
@@ -31,9 +31,9 @@ Two vectors span classes, because the person who builds the bypass need not be t
 | 4 | Aging filter | Technical | A live face with an age-morph lens still satisfying liveness | [04](guides/04-aging-filter.md) |
 | 5 | 3D head model | Technical | A synthetic rigged head answering prompts | [05](guides/05-3d-head-model.md) |
 | 6 | Real-time deepfake | Technical | A live face swap still passing liveness | [06](guides/06-realtime-deepfake.md) |
-| 7 | Rooted Android virtual camera | Motivated | Camera-framework substitution below the application | [07](guides/07-rooted-android-camera.md) |
-| 8 | Custom V4L2 virtual camera | Motivated | A virtual camera that is not identifiable as a streaming-app camera | [08](guides/08-custom-v4l2-camera.md) |
-| 9 | Reusable passkey export and distribution | Motivated acquire / trivial reuse | Non-transferability of passkey-based age credentials under ordinary password-manager sharing, without breaking FIDO2 | [09](guides/09-reusable-passkey.md) |
+| 7 | Rooted Android virtual camera | Device-level | Camera-framework substitution below the application | [07](guides/07-rooted-android-camera.md) |
+| 8 | Custom V4L2 virtual camera | Device-level | A virtual camera that is not identifiable as a streaming-app camera | [08](guides/08-custom-v4l2-camera.md) |
+| 9 | Reusable passkey export and distribution | Device-level acquire / trivial reuse | Non-transferability of passkey-based age credentials under ordinary password-manager sharing, without breaking FIDO2 | [09](guides/09-reusable-passkey.md) |
 | 10 | Client-side tampering via browser extension | Technical build / trivial reuse | Whether a server trusts an age that the client computed and reported | [10](guides/10-client-side-tampering.md) |
 
 Headline outcomes reported in the paper: every tested provider fell to at least one vector; five fell to a trivial vector alone; device-level camera substitution defeated 17 of 18 providers from a browser; the one provider with virtual-camera detection still failed vector 8.

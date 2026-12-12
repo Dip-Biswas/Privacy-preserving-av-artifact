@@ -1,5 +1,5 @@
 # Runs experiments E1 (smoke test) and E2 (paper claims)
-# in the three ways the artifact appendix describes: in the Docker image,
+# in the three ways the README describes: in the Docker image,
 # natively on Linux (bash) and natively on Windows (PowerShell).
 name: artifact
 

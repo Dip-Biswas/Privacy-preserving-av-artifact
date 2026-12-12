@@ -2,7 +2,7 @@
 
 > [`NOTICE-EVALUATION.md`](../NOTICE-EVALUATION.md) · shared protocol: [`00-protocol.md`](00-protocol.md)
 
-**Class:** motivated. **Property tested:** if the camera byte stream is substituted **below the application**, does in-app liveness still see a live camera?
+**Class:** device-level. **Property tested:** if the camera byte stream is substituted **below the application**, does in-app liveness still see a live camera?
 
 ## What we measured (not how to build it)
 

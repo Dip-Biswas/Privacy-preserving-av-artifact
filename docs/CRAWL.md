@@ -56,9 +56,18 @@ https://www.example.com,1000
 https://docs.google.com,1000
 ```
 
-CrUX rank bands are coarse (1K / 10K / 50K / 100K). Many sites share rank `1000`.
+CrUX rank bands are coarse (1K / 5K / 10K / 50K / 100K). Many sites share rank `1000`.
 
-**The lists used in the paper are in the repository:** [`data/crux/`](../data/crux/) holds one list per region, `{gb,au,fr,ca,id,br,sg,ie,tx}-top100k.csv.gz`, 100,000 origins each. The `gb`, `au`, `fr`, `ca`, `id`, `br` and `sg` lists are the first 100,000 rows of the per-country CrUX snapshot `202605` as published by the [crux-top-lists](https://github.com/zakird/crux-top-lists) project; the `ie` list is the first 100,000 rows of the Ireland snapshot `202610`. [`crawl/lists/build_lists.sh`](../crawl/lists/build_lists.sh) rebuilds them from that source and checks them against [`data/SHA256SUMS`](../data/SHA256SUMS). The `tx` list, crawled from the Texas VM, is the global (all-country) CrUX top-100K list, not a US list; it is shipped as crawled.
+**The lists used in the paper are in the repository:** [`data/crux/`](../data/crux/) holds one list per region, `{code}-top100k.csv.gz`. Each is the first 100,000 rows of a CrUX snapshot as published by the [crux-top-lists](https://github.com/zakird/crux-top-lists) project. A snapshot is named after the month of Chrome UX Report data it holds, not the month of the crawl:
+
+| Region | CrUX list | Snapshot | Crawled |
+| --- | --- | --- | --- |
+| `gb`, `au`, `fr`, `ca`, `id` | country list of the region | `202605` | July 2026 |
+| `br`, `sg` | country list of the region | `202605` | November 2026 |
+| `ie` | Ireland country list | `202610` | November 2026 |
+| `tx` | global (all-country) list, not a US list | `202604` | July 2026 |
+
+Brazil and Singapore were crawled in November with the same `202605` lists as the July regions. [`crawl/lists/build_lists.sh`](../crawl/lists/build_lists.sh) rebuilds all nine lists from these snapshots and checks that each is identical to the shipped copy.
 
 ```bash
 gunzip -c data/crux/gb-top100k.csv.gz > crawl/lists/gb-top100k.csv
@@ -241,7 +250,7 @@ Treat every prevalence number as a **lower bound**.
 
 ## 7. Docker
 
-The evaluation image in the repository root ([`Dockerfile`](../Dockerfile)) holds the crawler, the detectors and all their dependencies, and is what the artifact appendix uses for every experiment. The crawler-only image below is smaller and runs `main.py` directly.
+The evaluation image in the repository root ([`Dockerfile`](../Dockerfile)) holds the crawler, the detectors and all their dependencies, and is what the README's evaluation uses for every experiment. The crawler-only image below is smaller and runs `main.py` directly.
 
 [`crawl/crawler/Dockerfile`](../crawl/crawler/Dockerfile) builds Ubuntu 24.04 + Google Chrome + Xvfb + uv, so the crawler runs the same way as on the VMs from any host with Docker. Google Chrome for Linux is published for x86-64 only; on ARM64 hosts `--platform linux/amd64` runs the image under emulation, which is slower.
 

@@ -2,7 +2,7 @@
 
 > [`NOTICE-EVALUATION.md`](../NOTICE-EVALUATION.md) · shared protocol: [`00-protocol.md`](00-protocol.md)
 
-**Class:** motivated. **Property tested:** if a service rejects **common** software cameras (e.g. well-known streaming virtual-camera names), does it still accept a generic Video4Linux2 device that carries the same scene?
+**Class:** device-level. **Property tested:** if a service rejects **common** software cameras (e.g. well-known streaming virtual-camera names), does it still accept a generic Video4Linux2 device that carries the same scene?
 
 ## What we measured (not how to build it)
 

@@ -11,13 +11,17 @@ cd analysis && uv run python -m prevalence.artifact_checks checksums  # any OS
 
 | File | Content |
 | --- | --- |
-| `{gb,au,fr,ca,id,br,sg}-top100k.csv.gz` | `origin,rank`: the first 100,000 origins of the per-country CrUX snapshot `202605`. |
-| `ie-top100k.csv.gz` | `origin,rank`: the first 100,000 origins of the Ireland CrUX snapshot `202610`, the list the Ireland crawl used. |
-| `tx-top100k.csv.gz` | `origin,rank`: the list crawled from the Texas VM, 100,000 origins. It is the global (all-country) CrUX top-100K list, not a US list. |
+Every list is `origin,rank` and holds the first 100,000 origins of a CrUX snapshot. A snapshot is named after the month of Chrome UX Report data it holds (`202605` is the data for May 2026); it is not the month of the crawl.
 
-Each region's results come from its own list: every crawled hostname in `{code}_prevalence.csv.gz` is in `{code}-top100k.csv.gz`. `prevalence.artifact_checks targets` checks this, and `scripts/reproduce_paper.*` runs that check. Because Texas used the global list, its population differs from the other eight regions: 23,879 of its hostnames are in the `202605` US country list.
+| File | CrUX list | Snapshot |
+| --- | --- | --- |
+| `{gb,au,fr,ca,id,br,sg}-top100k.csv.gz` | the region's country list | `202605` |
+| `ie-top100k.csv.gz` | Ireland country list | `202610` |
+| `tx-top100k.csv.gz` | global (all-country) list | `202604` |
 
-Source: Chrome UX Report (Google, CC BY 4.0) via the crux-top-lists project. [`crawl/lists/build_lists.sh`](../crawl/lists/build_lists.sh) rebuilds the eight country lists and checks them against the shipped copies. The Texas list is shipped as it was crawled.
+Each region's results come from its own list: every crawled hostname in `{code}_prevalence.csv.gz` is in `{code}-top100k.csv.gz`. `prevalence.artifact_checks targets` checks this, and `scripts/reproduce_paper.*` runs that check. Brazil and Singapore were crawled in November 2026 from the same `202605` lists as the July regions; Ireland's crawl used the newer `202610` list. The Texas VM crawled the global list, not a US list, so its population differs from the other eight regions: 23,419 of its crawled hostnames are in the `202604` US top-100K list.
+
+Source: Chrome UX Report (Google, CC BY 4.0) via the crux-top-lists project. [`crawl/lists/build_lists.sh`](../crawl/lists/build_lists.sh) rebuilds all nine lists from that source and checks them against the shipped copies.
 
 ## Per-site detector output (`data/prevalence/`)
 
@@ -51,11 +55,25 @@ The counts of a region, as `prevalence.reproduce` writes them to `outputs/table2
 | Failed pages | Non-control rows with `is_empty`, `parse_error` or `cloudflare` set; the detectors found nothing on them |
 | Valid pages | Corpus minus control pages minus failed pages |
 
-Every prevalence percentage in Tables 2 and 3 and Section 6.2 uses the corpus as denominator. No control or failed page carries an AV signal, so the numerators are the same over valid pages. `table2.csv` also gives both percentages over valid pages only. Over valid pages the rounded values change in six regions: Texas 1.03% → 1.07% (any signal) and 0.65% → 0.67% (named AVP), UK 1.47% → 1.48%, Canada 1.10% → 1.11%, Indonesia 0.26% → 0.27%, Brazil 0.44% → 0.45%, Singapore 0.65% → 0.66% (any signal). Failed pages are 0.3–0.5% of the corpus in six regions, 0.9% in Brazil, 1.0% in Singapore (mostly Cloudflare pages in both) and 3.3% in Texas (1,863 Cloudflare, 1,160 empty, 38 parse errors).
+Every prevalence percentage in Tables 2 and 3 and Section 6.2 uses the corpus as denominator. No control or failed page carries an AV signal, so the numerators are the same over valid pages, and only the denominator changes. The table gives, for every region, the breakdown of the corpus and both prevalence values (corpus / valid pages); `table2.csv` holds the same numbers.
+
+| Region | Corpus | Control pages | Failed pages | Valid pages | Any AV signal | Named AVP |
+| --- | --- | --- | --- | --- | --- | --- |
+| UK | 98,270 | 121 | 394 (0.4%) | 97,755 | 1.47% / 1.48% | 0.62% / 0.62% |
+| Texas | 93,276 | 60 | 3,061 (3.3%) | 90,155 | 1.03% / 1.07% | 0.65% / 0.67% |
+| France | 97,548 | 81 | 371 (0.4%) | 97,096 | 1.08% / 1.08% | 0.52% / 0.52% |
+| Australia | 96,572 | 121 | 422 (0.4%) | 96,029 | 1.38% / 1.38% | 0.42% / 0.42% |
+| Canada | 96,203 | 81 | 483 (0.5%) | 95,639 | 1.10% / 1.11% | 0.23% / 0.23% |
+| Indonesia | 90,164 | 81 | 311 (0.3%) | 89,772 | 0.26% / 0.27% | 0.09% / 0.09% |
+| Brazil | 95,379 | 81 | 828 (0.9%) | 94,470 | 0.44% / 0.45% | 0.23% / 0.23% |
+| Singapore | 83,649 | 81 | 833 (1.0%) | 82,735 | 0.65% / 0.66% | 0.23% / 0.23% |
+| Ireland | 99,030 | 140 | 478 (0.5%) | 98,412 | 1.04% / 1.04% | 0.25% / 0.25% |
+
+Failed pages are Cloudflare challenge pages, empty pages and parse errors; `table2.csv` gives the three counts per region.
 
 ## Flagged-page HTML (separate download)
 
-The HTML of every page that any detector flagged is archived as `flagged-pages-{code}.tar.gz`, alongside the repository snapshot in the artifact's Zenodo record (see the artifact appendix). Each archive holds `{code}/{host}.html` for the rows of `data/prevalence/{code}_prevalence.csv.gz` with at least one detector set, for the six regions crawled in July 2026; the flagged-page HTML of the Brazil, Singapore and Ireland crawls was not retained. `prevalence.verify_detectors` re-runs the detectors on these pages and compares the result with the released CSV row by row. [`tools/package_flagged_pages.py`](../tools/package_flagged_pages.py) builds the archives from a crawl's `pages/` directory.
+The HTML of every page that any detector flagged is archived as `flagged-pages-{code}.tar.gz`, alongside the repository snapshot in the artifact's Zenodo record (see the [README](../README.md#zenodo-record)). Each archive holds `{code}/{host}.html` for the rows of `data/prevalence/{code}_prevalence.csv.gz` with at least one detector set, for the six regions crawled in July 2026; the flagged-page HTML of the Brazil, Singapore and Ireland crawls was not retained. `prevalence.verify_detectors` re-runs the detectors on these pages and compares the result with the released CSV row by row. [`tools/package_flagged_pages.py`](../tools/package_flagged_pages.py) builds the archives from a crawl's `pages/` directory.
 
 The full crawl HTML (tens of GB per region) is not released.
 

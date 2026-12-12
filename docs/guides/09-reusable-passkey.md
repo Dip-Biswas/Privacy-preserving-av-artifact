@@ -2,7 +2,7 @@
 
 > [`NOTICE-EVALUATION.md`](../NOTICE-EVALUATION.md) · shared protocol: [`00-protocol.md`](00-protocol.md)
 
-**Class:** motivated to **acquire**; trivial to **reuse**. **Property tested:** are ecosystem age passkeys non-transferable in practice, or can a consumer password manager share them without breaking FIDO2 cryptography?
+**Class:** device-level to **acquire**; trivial to **reuse**. **Property tested:** are ecosystem age passkeys non-transferable in practice, or can a consumer password manager share them without breaking FIDO2 cryptography?
 
 ## What we measured (not how to share credentials)
 

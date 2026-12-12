@@ -16,4 +16,5 @@ logs/
 Thumbs.db
 uv.lock.bak
 crawl/lists/*-top100k.csv
+crawl/lists/*-snapshot.csv.gz
 archives/
