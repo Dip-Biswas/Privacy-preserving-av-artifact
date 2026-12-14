@@ -28,7 +28,7 @@ A named AVP hit is `1` in any vendor-specific detector column, excluding the fou
 | Page load timeout | 25 s + 2 s settle (`crawl/crawler/crawl.py`) |
 | Browser | Google Chrome (stable channel at crawl time), incognito, xvfb 800×600 |
 | Interaction | **None** — homepage GET only |
-| Crawl dates | 9–25 July 2026; Brazil 8–9 November 2026, Singapore 10–11 November 2026, Ireland 14–16 November 2026 |
+| Crawl dates | 9–25 July 2026; Ireland 14–16 November 2026; Brazil 11–12 December 2026, Singapore 11–13 December 2026 |
 
 Measured wall time per region (from the timestamps of the control pages each worker fetches at its start and end; see `data/prevalence/`):
 
@@ -40,8 +40,8 @@ Measured wall time per region (from the timestamps of the control pages each wor
 | `fr` | 20 | 10 h |
 | `id` | 20 | 11 h |
 | `tx` | 15 | 37–39 h |
-| `br` | 20 | 20 h |
-| `sg` | 20 | 32 h |
+| `br` | 20 | 23 h |
+| `sg` | 20 | 31 h |
 | `ie` | 15 | 42 h |
 
 `launch.sh` writes the Chrome, Python and Selenium versions and the shuffle seed of a run to `logs/versions.txt`. Budget a GCS bucket for durability; the monitor script rsyncs HTML every ~15 minutes and can auto-stop the VM when workers exit.
@@ -63,11 +63,11 @@ CrUX rank bands are coarse (1K / 5K / 10K / 50K / 100K). Many sites share rank `
 | Region | CrUX list | Snapshot | Crawled |
 | --- | --- | --- | --- |
 | `gb`, `au`, `fr`, `ca`, `id` | country list of the region | `202605` | July 2026 |
-| `br`, `sg` | country list of the region | `202605` | November 2026 |
+| `br`, `sg` | country list of the region | `202605` | December 2026 |
 | `ie` | Ireland country list | `202610` | November 2026 |
 | `tx` | global (all-country) list, not a US list | `202604` | July 2026 |
 
-Brazil and Singapore were crawled in November with the same `202605` lists as the July regions. [`crawl/lists/build_lists.sh`](../crawl/lists/build_lists.sh) rebuilds all nine lists from these snapshots and checks that each is identical to the shipped copy.
+Brazil and Singapore were crawled in December with the same `202605` lists as the July regions. [`crawl/lists/build_lists.sh`](../crawl/lists/build_lists.sh) rebuilds all nine lists from these snapshots and checks that each is identical to the shipped copy.
 
 ```bash
 gunzip -c data/crux/gb-top100k.csv.gz > crawl/lists/gb-top100k.csv

@@ -7,7 +7,7 @@ flagged is archived separately (``flagged-pages-{code}.tar.gz``, see
 checks that each page gets the same row (RTA flag, Cloudflare flag, every
 detector column and the ``meta_info`` evidence) as in the released CSV.
 
-Usage (from analysis/), all six regions from the downloaded archives:
+Usage (from analysis/), all nine regions from the downloaded archives:
     uv run python -m prevalence.verify_detectors --archives ARCHIVE_DIR \\
         --data ../data --out ../outputs [--sample 300] [--workers 4]
 
@@ -37,7 +37,7 @@ import pandas as pd
 from .avp import COLUMN_NAMES
 from .check_site import check_site
 
-REGIONS = ["gb", "au", "fr", "ca", "id", "tx"]
+REGIONS = ["gb", "au", "fr", "ca", "id", "tx", "br", "sg", "ie"]
 COMPARED = [c for c in COLUMN_NAMES if c != "meta_info"]
 FLAGS = {"is_empty", "parse_error", "cloudflare", "rta"}  # page flags, not detectors
 # Some flagged pages hold several MB of inline data and a worker can need about
@@ -151,13 +151,13 @@ def verify_archives(archives: Path, data: Path, out: Path, sample: int, seed: in
         ok &= verify_region(extract_root / code, data / "prevalence" / f"{code}_prevalence.csv.gz",
                             sample, seed, workers, out / f"verify_detectors_{code}.csv")
     if ok:
-        print("all six regions: detector output identical to the released CSVs")
+        print(f"all {len(REGIONS)} regions: detector output identical to the released CSVs")
     return ok
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--archives", type=Path, help="directory with the six flagged-pages-{code}.tar.gz")
+    ap.add_argument("--archives", type=Path, help="directory with the nine flagged-pages-{code}.tar.gz")
     ap.add_argument("--data", type=Path, default=Path("../data"), help="released data directory (with --archives)")
     ap.add_argument("--out", type=Path, default=Path("../outputs"), help="output directory (with --archives)")
     ap.add_argument("--pages", type=Path, help="one region: directory of {host}.html files")

@@ -19,7 +19,7 @@ Every list is `origin,rank` and holds the first 100,000 origins of a CrUX snapsh
 | `ie-top100k.csv.gz` | Ireland country list | `202610` |
 | `tx-top100k.csv.gz` | global (all-country) list | `202604` |
 
-Each region's results come from its own list: every crawled hostname in `{code}_prevalence.csv.gz` is in `{code}-top100k.csv.gz`. `prevalence.artifact_checks targets` checks this, and `scripts/reproduce_paper.*` runs that check. Brazil and Singapore were crawled in November 2026 from the same `202605` lists as the July regions; Ireland's crawl used the newer `202610` list. The Texas VM crawled the global list, not a US list, so its population differs from the other eight regions: 23,419 of its crawled hostnames are in the `202604` US top-100K list.
+Each region's results come from its own list: every crawled hostname in `{code}_prevalence.csv.gz` is in `{code}-top100k.csv.gz`. `prevalence.artifact_checks targets` checks this, and `scripts/reproduce_paper.*` runs that check. Brazil and Singapore were crawled in December 2026 from the same `202605` lists as the July regions; Ireland's crawl used the newer `202610` list. The Texas VM crawled the global list, not a US list, so its population differs from the other eight regions: 23,419 of its crawled hostnames are in the `202604` US top-100K list.
 
 Source: Chrome UX Report (Google, CC BY 4.0) via the crux-top-lists project. [`crawl/lists/build_lists.sh`](../crawl/lists/build_lists.sh) rebuilds all nine lists from that source and checks them against the shipped copies.
 
@@ -40,7 +40,7 @@ Source: Chrome UX Report (Google, CC BY 4.0) via the crux-top-lists project. [`c
 
 Named-AVP sites are rows with a 1 in any provider column. The columns `CatchAll`, `CmpAgeVerif`, `Generic` and `Ep` are generic age-gate heuristics; together with the provider columns they make up "any AV signal" in Table 2.
 
-The UK, Texas, France, Australia, Canada and Indonesia were crawled from 9 to 25 July 2026, Brazil on 8–9 November 2026, Singapore on 10–11 November 2026 and Ireland on 14–16 November 2026.
+The UK, Texas, France, Australia, Canada and Indonesia were crawled from 9 to 25 July 2026, Ireland on 14–16 November 2026, Brazil on 11–12 December 2026 and Singapore on 11–13 December 2026.
 
 ### Corpus and denominators
 
@@ -65,15 +65,15 @@ Every prevalence percentage in Tables 2 and 3 and Section 6.2 uses the corpus as
 | Australia | 96,572 | 121 | 422 (0.4%) | 96,029 | 1.38% / 1.38% | 0.42% / 0.42% |
 | Canada | 96,203 | 81 | 483 (0.5%) | 95,639 | 1.10% / 1.11% | 0.23% / 0.23% |
 | Indonesia | 90,164 | 81 | 311 (0.3%) | 89,772 | 0.26% / 0.27% | 0.09% / 0.09% |
-| Brazil | 95,379 | 81 | 828 (0.9%) | 94,470 | 0.44% / 0.45% | 0.23% / 0.23% |
-| Singapore | 83,649 | 81 | 833 (1.0%) | 82,735 | 0.65% / 0.66% | 0.23% / 0.23% |
+| Brazil | 96,563 | 161 | 879 (0.9%) | 95,523 | 0.43% / 0.44% | 0.23% / 0.23% |
+| Singapore | 87,227 | 120 | 855 (1.0%) | 86,252 | 0.65% / 0.66% | 0.22% / 0.23% |
 | Ireland | 99,030 | 140 | 478 (0.5%) | 98,412 | 1.04% / 1.04% | 0.25% / 0.25% |
 
 Failed pages are Cloudflare challenge pages, empty pages and parse errors; `table2.csv` gives the three counts per region.
 
 ## Flagged-page HTML (separate download)
 
-The HTML of every page that any detector flagged is archived as `flagged-pages-{code}.tar.gz`, alongside the repository snapshot in the artifact's Zenodo record (see the [README](../README.md#zenodo-record)). Each archive holds `{code}/{host}.html` for the rows of `data/prevalence/{code}_prevalence.csv.gz` with at least one detector set, for the six regions crawled in July 2026; the flagged-page HTML of the Brazil, Singapore and Ireland crawls was not retained. `prevalence.verify_detectors` re-runs the detectors on these pages and compares the result with the released CSV row by row. [`tools/package_flagged_pages.py`](../tools/package_flagged_pages.py) builds the archives from a crawl's `pages/` directory.
+The HTML of every page that any detector flagged is archived as `flagged-pages-{code}.tar.gz`, alongside the repository snapshot in the artifact's Zenodo record (see the [README](../README.md#zenodo-record)). Each archive holds `{code}/{host}.html` for the rows of `data/prevalence/{code}_prevalence.csv.gz` with at least one detector set, for each of the nine regions. `prevalence.verify_detectors` re-runs the detectors on these pages and compares the result with the released CSV row by row. [`tools/package_flagged_pages.py`](../tools/package_flagged_pages.py) builds the archives from a crawl's `pages/` directory.
 
 The full crawl HTML (tens of GB per region) is not released.
 

@@ -4,7 +4,7 @@
 #
 # Usage (from the repository root, Windows PowerShell 5.1 or PowerShell 7):
 #   powershell -ExecutionPolicy Bypass -File scripts\verify_detectors.ps1 ARCHIVE_DIR [SAMPLE]
-# ARCHIVE_DIR holds the six downloaded flagged-pages-{code}.tar.gz files; a
+# ARCHIVE_DIR holds the nine downloaded flagged-pages-{code}.tar.gz files; a
 # missing or corrupt archive, or a flagged page missing from an archive, fails
 # the run. SAMPLE pages per region (default 300; 0 = every flagged page).
 # $env:WORKERS sets the number of parallel detector processes (default: up to 4).

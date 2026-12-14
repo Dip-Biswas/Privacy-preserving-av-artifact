@@ -4,7 +4,7 @@
 #
 # Usage (from the repository root):
 #   bash scripts/verify_detectors.sh ARCHIVE_DIR [SAMPLE]
-# ARCHIVE_DIR holds the six downloaded flagged-pages-{code}.tar.gz files; a
+# ARCHIVE_DIR holds the nine downloaded flagged-pages-{code}.tar.gz files; a
 # missing or corrupt archive, or a flagged page missing from an archive, fails
 # the run. SAMPLE pages per region (default 300; 0 = every flagged page).
 # WORKERS parallel detector processes (default: up to 4).

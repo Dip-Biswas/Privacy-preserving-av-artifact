@@ -36,7 +36,7 @@ from urllib.parse import urlsplit
 import pandas as pd
 
 # Paper order of regions (Tables 2 and 3): the six crawled in July 2026, then
-# the three crawled in November 2026.
+# Brazil and Singapore (crawled December 2026) and Ireland (November 2026).
 REGIONS = ["gb", "tx", "fr", "au", "ca", "id", "br", "sg", "ie"]
 LABELS = {
     "gb": "UK",
@@ -150,8 +150,8 @@ TABLE2 = {  # corpus, any AV signal (n, %), named AVP (n, %)
     "au": (96572, 1329, "1.38", 408, "0.42"),
     "ca": (96203, 1058, "1.10", 223, "0.23"),
     "id": (90164, 238, "0.26", 82, "0.09"),
-    "br": (95379, 421, "0.44", 219, "0.23"),
-    "sg": (83649, 543, "0.65", 191, "0.23"),
+    "br": (96563, 418, "0.43", 218, "0.23"),
+    "sg": (87227, 571, "0.65", 195, "0.22"),
     "ie": (99030, 1027, "1.04", 249, "0.25"),
 }
 TABLE3 = {  # RTA sites, RTA w/ AVP (n, %), non-RTA w/ AVP (n, %)
@@ -161,8 +161,8 @@ TABLE3 = {  # RTA sites, RTA w/ AVP (n, %), non-RTA w/ AVP (n, %)
     "au": (1255, 263, "21.0", 145, "0.152"),
     "ca": (1406, 81, "5.8", 142, "0.150"),
     "id": (1126, 52, "4.6", 30, "0.034"),
-    "br": (789, 167, "21.2", 52, "0.055"),
-    "sg": (1993, 113, "5.7", 78, "0.096"),
+    "br": (807, 168, "20.8", 50, "0.052"),
+    "sg": (2026, 108, "5.3", 87, "0.102"),
     "ie": (1232, 109, "8.8", 140, "0.143"),
 }
 
@@ -273,7 +273,7 @@ def prevalence(data: Path, out: Path) -> dict[str, pd.Series]:
     check_num("S62.generic.tx", where, "Generic-only share of AV signals, Texas (%)", "36.9", generic_share["tx"])
     check_true("S62.generic.min", where, "Lowest generic share outside Texas is Brazil",
                "Brazil", LABELS[lo], lo == "br")
-    check_num("S62.generic.br", where, "Generic-only share, Brazil (%)", "48.0", generic_share["br"])
+    check_num("S62.generic.br", where, "Generic-only share, Brazil (%)", "47.8", generic_share["br"])
     check_num("S62.generic.fr", where, "Generic-only share, France (%)", "52.1", generic_share["fr"])
     check_true("S62.generic.max", where, "Highest generic share is Canada", "Canada", LABELS[hi], hi == "ca")
     check_num("S62.generic.ca", where, "Generic-only share, Canada (%)", "78.9", generic_share["ca"])
@@ -286,11 +286,11 @@ def prevalence(data: Path, out: Path) -> dict[str, pd.Series]:
     check_true("S62.ratio.min", where, "Smallest RTA/non-RTA AVP ratio is Canada", "Canada", LABELS[lo], lo == "ca")
     check_num("S62.ratio.ca", where, "RTA/non-RTA AVP ratio, Canada (x)", "38", ratio["ca"])
     check_true("S62.ratio.max", where, "Largest RTA/non-RTA AVP ratio is Brazil", "Brazil", LABELS[hi], hi == "br")
-    check_num("S62.ratio.br", where, "RTA/non-RTA AVP ratio, Brazil (x)", "385", ratio["br"])
+    check_num("S62.ratio.br", where, "RTA/non-RTA AVP ratio, Brazil (x)", "399", ratio["br"])
     check_num("S62.ratio.fr", where, "RTA/non-RTA AVP ratio, France (x)", "147", ratio["fr"])
     order = sorted(REGIONS, key=lambda c: -pct(*[(t["rta_with_avp"], t["rta_sites"]) for t in t3_rows
                                                  if t["region"] == LABELS[c]][0]))
-    expected = ["tx", "gb", "br", "au", "fr", "ie", "ca", "sg", "id"]
+    expected = ["tx", "gb", "au", "br", "fr", "ie", "ca", "sg", "id"]
     check_true("S62.rta.order", where, "RTA compliance order", ", ".join(LABELS[c] for c in expected),
                ", ".join(LABELS[c] for c in order), order == expected)
 
@@ -318,10 +318,11 @@ def prevalence(data: Path, out: Path) -> dict[str, pd.Series]:
     # Share of named-AVP sites on which at least one of the region's five
     # most-detected providers is present (each site counted once).
     top5 = {LABELS_INV[r["region"]]: r["pct_of_named_avp_sites_with_a_top5_provider"] for r in top5_rows}
+    # Whole percent in the paper, so the ends are rounded.
     check_true("S62.top5", where, "Top five providers account for 75-92% of detected deployments "
-               "(share of named-AVP sites with at least one top-five provider)", "75-92",
-               f"{min(top5.values()):.1f}-{max(top5.values()):.1f}",
-               75 <= min(top5.values()) and max(top5.values()) <= 92)
+               "(share of named-AVP sites with at least one top-five provider, rounded to whole percent)",
+               "75-92", f"{min(top5.values()):.1f}-{max(top5.values()):.1f}",
+               round(min(top5.values())) >= 75 and round(max(top5.values())) <= 92)
     big3 = {"AgeVerif", "Yoti", "AgeGo"}
     overall = pd.concat([s for s in shares.values()], axis=1).fillna(0).mean(axis=1).sort_values(ascending=False)
     check_true("S62.big3", where, "AgeVerif, Yoti and AgeGo are the three most deployed providers overall",
